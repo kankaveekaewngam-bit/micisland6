@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: unzip -q MicIsland.zip -d proj
+      - run: unzip -q "*.zip" -d proj
       - run: |
           DIR=$(dirname "$(find proj -name settings.gradle.kts | head -n 1)")
           cd "$DIR" && gradle assembleDebug --no-daemon
